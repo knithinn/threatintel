@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CVE Pulse | ThreatIntel</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand__dot"></span>
+          <div>
+            <p class="brand__name">CVE Pulse</p>
+            <p class="brand__tagline">Unified vulnerability intelligence</p>
+          </div>
+        </div>
+        <nav class="topbar__nav">
+          <a href="#feed">Feed</a>
+          <a href="#insights">Insights</a>
+          <a href="#alerts">Alerts</a>
+          <button class="ghost">Subscribe</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <h1>Track critical CVEs before they hit production.</h1>
+            <p>
+              Monitor vulnerabilities with curated intelligence, exploit signals, and
+              remediation guidance tailored to your stack.
+            </p>
+            <div class="hero__actions">
+              <button class="primary">Start Monitoring</button>
+              <button class="secondary">Download CSV</button>
+            </div>
+          </div>
+          <div class="hero__panel">
+            <div class="stat">
+              <p class="stat__value" id="total-count">0</p>
+              <p class="stat__label">Active CVEs</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value" id="critical-count">0</p>
+              <p class="stat__label">Critical in last 7 days</p>
+            </div>
+            <div class="stat">
+              <p class="stat__value">94%</p>
+              <p class="stat__label">Signals corroborated</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="filters" id="feed">
+          <div>
+            <h2>Live CVE feed</h2>
+            <p>Prioritize by severity, vendor, and exploit readiness.</p>
+          </div>
+          <div class="filters__controls">
+            <label class="search">
+              <span>Search CVE</span>
+              <input type="search" id="search" placeholder="Search by ID, vendor, or product" />
+            </label>
+            <label>
+              <span>Severity</span>
+              <select id="severity">
+                <option value="all">All severities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label>
+              <span>Exploit status</span>
+              <select id="exploit">
+                <option value="all">All signals</option>
+                <option value="known">Known exploit</option>
+                <option value="probable">Probable exploit</option>
+                <option value="none">No exploit yet</option>
+              </select>
+            </label>
+            <button class="ghost" id="reset">Reset filters</button>
+          </div>
+        </section>
+
+        <section class="list">
+          <div class="list__header">
+            <p>Showing <span id="visible-count">0</span> CVEs</p>
+            <div class="list__legend">
+              <span class="pill pill--critical">Critical</span>
+              <span class="pill pill--high">High</span>
+              <span class="pill pill--medium">Medium</span>
+              <span class="pill pill--low">Low</span>
+            </div>
+          </div>
+          <div class="table" id="cve-table"></div>
+        </section>
+
+        <section class="insights" id="insights">
+          <div>
+            <h2>Intel highlights</h2>
+            <p>Recommended actions based on observed exploit activity.</p>
+          </div>
+          <div class="insights__grid">
+            <article>
+              <h3>Patch windows closing</h3>
+              <p>Prioritize vendor hotfixes for networking appliances this week.</p>
+            </article>
+            <article>
+              <h3>Exploit kits updating</h3>
+              <p>Monitor phishing infrastructure for new loaders tied to CVE-2024-3201.</p>
+            </article>
+            <article>
+              <h3>Exposure index spike</h3>
+              <p>External scans show 2,400 more exposed instances than last week.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="alerts" id="alerts">
+          <div>
+            <h2>Stay ahead of emerging threats</h2>
+            <p>Get daily digests and remediation checklists in your inbox.</p>
+          </div>
+          <form class="alerts__form">
+            <input type="email" placeholder="you@company.com" required />
+            <button class="primary" type="submit">Get alerts</button>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <p>ThreatIntel © 2025. All signals enriched with open-source intelligence.</p>
+      </footer>
+    </div>
+  </body>
+</html>
